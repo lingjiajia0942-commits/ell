@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Galvanic & Electrolytic Cells (Zn–Cu)</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #0b0b0b;
+    color: white;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    text-align: center;
+    padding: 15px;
+    background: #111;
+}
+
+section {
+    padding: 20px;
+}
+
+.container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+/* ===== CELL ===== */
+.cell {
+    width: 45%;
+    background: #1a1a1a;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+h2 {
+    text-align: center;
+}
+
+/* ===== BEAKER ===== */
+.beaker {
+    position: relative;
+    height: 260px;
+    border: 2px solid white;
+    background: linear-gradient(to right, #3dd5f3 50%, #f7b2b7 50%);
+    margin-top: 10px;
+}
+
+/* ===== ELECTRODES ===== */
+.electrode {
+    position: absolute;
+    top: 40px;
+    width: 20px;
+    height: 180px;
+    background: black;
+    color: white;
+    font-size: 12px;
+    text-align: center;
+}
+.left { left: 10px; }
+.right { right: 10px; }
+
+/* ===== SALT BRIDGE ===== */
+.saltbridge {
+    position: absolute;
+    top: 0;
+    left: 48%;
+    width: 4%;
+    height: 100%;
+    background: limegreen;
+}
+
+/* ===== IONS ===== */
+.ion {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    position: absolute;
+    text-align: center;
+    line-height: 40px;
+    font-weight: bold;
+    font-size: 13px;
+    color: black;
+}
+.zn { background: #b0b0b0; }
+.cu { background: #ffa726; }
+
+/* ===== WIRE & ELECTRONS ===== */
+.wire {
+    position: absolute;
+    top: -30px;
+    left: 30px;
+    right: 30px;
+    height: 4px;
+    background: white;
+}
+
+.electron {
+    width: 10px;
+    height: 10px;
+    background: cyan;
+    border-radius: 50%;
+    position: absolute;
+    top: -3px;
+}
+
+/* ===== CONTROLS ===== */
+.controls {
+    text-align: center;
+    margin-top: 10px;
+}
+
+button {
+    padding: 8px 12px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+/* ===== TEXT ===== */
+.reaction {
+    font-size: 14px;
+    text-align: center;
+}
+footer {
+    text-align: center;
+    margin: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Galvanic vs Electrolytic Cell</h1>
+<p>Zn | Zn²⁺ || Cu²⁺ | Cu</p>
+</header>
+
+<section>
+<div class="container">
+
+<!-- ================= GALVANIC CELL ================= -->
+<div class="cell">
+<h2>Galvanic Cell (Spontaneous)</h2>
+
+<div class="beaker">
+    <div class="wire">
+        <div class="electron" id="gElectron"></div>
+    </div>
+
+    <div class="saltbridge"></div>
+
+    <div class="electrode left">Zn(s)</div>
+    <div class="electrode right">Cu(s)</div>
+
+    <!-- Zn2+ ions -->
+    <div class="ion zn" id="gZn1" style="left:60px; top:120px;">Zn²⁺</div>
+    <div class="ion zn" id="gZn2" style="left:100px; top:80px;">Zn²⁺</div>
+
+    <!-- Cu2+ ions -->
+    <div class="ion cu" id="gCu1" style="left:260px; top:120px;">Cu²⁺</div>
+    <div class="ion cu" id="gCu2" style="left:300px; top:80px;">Cu²⁺</div>
+</div>
+
+<p class="reaction">Oxidation: Zn → Zn²⁺ + 2e⁻</p>
+<p class="reaction">Reduction: Cu²⁺ + 2e⁻ → Cu</p>
+
+<div class="controls">
+<button onclick="startGalvanic()">Start</button>
+<button onclick="reverseGalvanic()">Reverse Ion Flow</button>
+</div>
+</div>
+
+<!-- ================= ELECTROLYTIC CELL ================= -->
+<div class="cell">
+<h2>Electrolytic Cell (Non-Spontaneous)</h2>
+
+<div class="beaker">
+    <div class="wire">
+        <div class="electron" id="eElectron"></div>
+    </div>
+
+    <div class="saltbridge"></div>
+
+    <div class="electrode left">Zn(s)</div>
+    <div class="electrode right">Cu(s)</div>
+
+    <!-- Zn2+ ions -->
+    <div class="ion zn" id="eZn1" style="left:60px; top:120px;">Zn²⁺</div>
+
+    <!-- Cu2+ ions -->
+    <div class="ion cu" id="eCu1" style="left:300px; top:120px;">Cu²⁺</div>
+</div>
+
+<p class="reaction">External power source forces electron flow</p>
+
+<div class="controls">
+<button onclick="startElectrolytic()">Start</button>
+<button onclick="reverseElectrolytic()">Reverse Ion Flow</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<footer>
+<p>Electrons flow through wire • Ions move in solution</p>
+</footer>
+
+<script>
+let gDir = 1;
+let eDir = 1;
+
+function startGalvanic() {
+    move("gZn1", gDir * 120);
+    move("gZn2", gDir * 100);
+
+    move("gCu1", -gDir * 120);
+    move("gCu2", -gDir * 100);
+
+    moveElectron("gElectron", 90);
+}
+
+function reverseGalvanic() {
+    gDir *= -1;
+}
+
+function startElectrolytic() {
+    move("eZn1", -eDir * 120);
+    move("eCu1", eDir * 120);
+
+    moveElectron("eElectron", -90);
+}
+
+function reverseElectrolytic() {
+    eDir *= -1;
+}
+
+function move(id, dist) {
+    let el = document.getElementById(id);
+    el.style.transition = "left 2s linear";
+    el.style.left = el.offsetLeft + dist + "px";
+}
+
+function moveElectron(id, percent) {
+    let el = document.getElementById(id);
+    el.style.transition = "left 2s linear";
+    el.style.left = percent + "%";
+}
+</script>
+
+</body>
+</html>
+
